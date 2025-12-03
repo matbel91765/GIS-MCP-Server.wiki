@@ -176,7 +176,7 @@ GIS MCP Server is released under the [MIT License](https://opensource.org/licens
 
 ## Version
 
-Current version: **1.0.0**
+Current version: **1.1.0**
 
 ---
 
