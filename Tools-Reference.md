@@ -1,1032 +1,278 @@
 # Tools Reference
 
-This document provides comprehensive documentation for all 13 tools available in the GIS MCP Server.
+This reference provides a quick index of all 50+ tools organized by category. Click through to detailed documentation for each category.
 
-## Table of Contents
+## Overview
 
-- [Geocoding Tools](#geocoding-tools)
-  - [geocode](#geocode)
-  - [reverse_geocode](#reverse_geocode)
-  - [batch_geocode](#batch_geocode)
-- [Elevation Tools](#elevation-tools)
-  - [get_elevation](#get_elevation)
-  - [get_elevation_profile](#get_elevation_profile)
-- [Geometry Tools](#geometry-tools)
-  - [distance](#distance)
-  - [buffer](#buffer)
-  - [spatial_query](#spatial_query)
-  - [transform_crs](#transform_crs)
-- [Routing Tools](#routing-tools)
-  - [route](#route)
-  - [isochrone](#isochrone)
-- [File Tools](#file-tools)
-  - [read_file](#read_file)
-  - [write_file](#write_file)
+GIS-MCP Server provides a comprehensive suite of geospatial tools for AI agents, covering everything from geocoding and routing to advanced spatial analysis and visualization. Tools are available in both FREE and PRO tiers.
+
+**Total Tools: 53**
+- **FREE Tools: 26** - Available to all users
+- **PRO Tools: 27** - Requires PRO subscription
 
 ---
 
-## Geocoding Tools
+## Quick Reference Table
 
-### geocode
-
-Convert an address or place name into geographic coordinates (latitude and longitude).
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `address` | string | Yes | - | The address or place name to geocode |
-| `provider` | string | No | `"nominatim"` | Geocoding provider to use: `"nominatim"` or `"pelias"` |
-
-**Returns:**
-
-```json
-{
-  "lat": 48.8566,
-  "lon": 2.3522,
-  "display_name": "Paris, Île-de-France, France métropolitaine, France",
-  "address": {
-    "city": "Paris",
-    "country": "France",
-    "country_code": "fr",
-    "state": "Île-de-France"
-  },
-  "confidence": 0.95
-}
-```
-
-**Response Fields:**
-
-- `lat` (float): Latitude in decimal degrees
-- `lon` (float): Longitude in decimal degrees
-- `display_name` (string): Human-readable formatted address
-- `address` (object): Structured address components
-- `confidence` (float): Confidence score (0-1)
-
-**Example Usage:**
-
-```json
-{
-  "address": "1600 Pennsylvania Avenue NW, Washington, DC",
-  "provider": "nominatim"
-}
-```
-
----
-
-### reverse_geocode
-
-Convert geographic coordinates into a human-readable address.
-
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `lat` | float | Yes | - | Latitude in decimal degrees (-90 to 90) |
-| `lon` | float | Yes | - | Longitude in decimal degrees (-180 to 180) |
-| `provider` | string | No | `"nominatim"` | Geocoding provider: `"nominatim"` or `"pelias"` |
-
-**Returns:**
-
-```json
-{
-  "display_name": "Tour Eiffel, 5 Avenue Anatole France, Gros-Caillou, 7e, Paris, Île-de-France, France métropolitaine, 75007, France",
-  "address": {
-    "tourism": "Tour Eiffel",
-    "road": "Avenue Anatole France",
-    "neighbourhood": "Gros-Caillou",
-    "suburb": "7e",
-    "city": "Paris",
-    "postcode": "75007",
-    "country": "France",
-    "country_code": "fr"
-  }
-}
-```
-
-**Response Fields:**
-
-- `display_name` (string): Full formatted address
-- `address` (object): Structured address components with various details
-
-**Example Usage:**
-
-```json
-{
-  "lat": 48.8584,
-  "lon": 2.2945,
-  "provider": "nominatim"
-}
-```
+| Tool Name | Category | Description | Plan |
+|-----------|----------|-------------|------|
+| **geocode** | Geocoding | Convert address to coordinates | FREE |
+| **reverse_geocode** | Geocoding | Convert coordinates to address | FREE |
+| **batch_geocode** | Geocoding | Geocode multiple addresses at once (max 10) | PRO |
+| **poi_search** | Geocoding | Search for points of interest | PRO |
+| **geocode_autocomplete** | Geocoding | Autocomplete address suggestions | PRO |
+| **address_validation** | Geocoding | Validate and standardize addresses | PRO |
+| **demographics** | Geocoding | Get demographic data for location | PRO |
+| **get_elevation** | Elevation | Get elevation for a point | FREE |
+| **get_elevation_profile** | Elevation | Get elevation along a path | FREE |
+| **route** | Routing | Calculate route between two points | FREE |
+| **isochrone** | Routing | Generate reachable area polygon | FREE |
+| **multi_stop_route** | Routing | Optimize route with multiple stops | PRO |
+| **distance** | Geometry | Calculate distance between points | FREE |
+| **buffer** | Geometry | Create buffer zone around geometry | FREE |
+| **spatial_query** | Geometry | Perform spatial operations (intersection, union, etc.) | FREE |
+| **transform_crs** | Geometry | Transform coordinates between CRS | FREE |
+| **centroid** | Geometry | Calculate center point of geometry | FREE |
+| **simplify** | Geometry | Simplify geometry by reducing points | FREE |
+| **convex_hull** | Geometry | Generate convex hull around geometry | FREE |
+| **envelope** | Geometry | Create bounding box around geometry | FREE |
+| **validate_geometry** | Geometry | Check geometry validity | FREE |
+| **area** | Geometry | Calculate area of polygon | FREE |
+| **length** | Geometry | Calculate length of line | FREE |
+| **utm_zone** | CRS | Determine UTM zone for coordinates | FREE |
+| **crs_info** | CRS | Get information about a CRS | FREE |
+| **spatial_join** | Vector Analysis | Join features based on spatial relationship | FREE |
+| **clip** | Vector Analysis | Clip features by boundary | FREE |
+| **dissolve** | Vector Analysis | Merge features based on attribute | FREE |
+| **overlay** | Vector Analysis | Overlay analysis between layers | FREE |
+| **merge** | Vector Analysis | Merge multiple layers into one | FREE |
+| **read_raster** | Raster Analysis | Read raster data | PRO |
+| **ndvi** | Raster Analysis | Calculate NDVI from satellite imagery | PRO |
+| **hillshade** | Raster Analysis | Generate hillshade from elevation data | PRO |
+| **slope** | Raster Analysis | Calculate slope from elevation data | PRO |
+| **zonal_stats** | Raster Analysis | Calculate statistics by zones | PRO |
+| **reproject_raster** | Raster Analysis | Reproject raster to different CRS | PRO |
+| **raster_calc** | Raster Analysis | Perform raster calculations | PRO |
+| **static_map** | Visualization | Generate static map image | PRO |
+| **web_map** | Visualization | Create interactive web map | PRO |
+| **choropleth_map** | Visualization | Create choropleth thematic map | PRO |
+| **moran_i** | Spatial Statistics | Calculate global spatial autocorrelation | PRO |
+| **local_moran** | Spatial Statistics | Calculate local spatial autocorrelation (LISA) | PRO |
+| **getis_ord** | Spatial Statistics | Calculate Getis-Ord Gi* hot spot analysis | PRO |
+| **spatial_weights** | Spatial Statistics | Generate spatial weights matrix | PRO |
+| **read_file** | File Operations | Read geospatial file formats | FREE |
+| **write_file** | File Operations | Write geospatial file formats | FREE |
+| **list_favorites** | Favorites & Routes | List saved favorite locations | PRO |
+| **add_favorite** | Favorites & Routes | Add location to favorites | PRO |
+| **remove_favorite** | Favorites & Routes | Remove location from favorites | PRO |
+| **list_saved_routes** | Favorites & Routes | List saved routes | PRO |
+| **save_route** | Favorites & Routes | Save a route for later use | PRO |
+| **remove_saved_route** | Favorites & Routes | Remove a saved route | PRO |
 
 ---
 
-### batch_geocode
+## Tools by Category
 
-Geocode multiple addresses in a single request. Maximum 10 addresses per batch.
+### Geocoding (7 tools)
 
-**Parameters:**
+Convert between addresses and coordinates, search for places, and validate addresses.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `addresses` | array[string] | Yes | - | Array of addresses to geocode (max 10) |
-| `provider` | string | No | `"nominatim"` | Geocoding provider to use |
+**FREE Tools:**
+- **geocode** - Convert address or place name to coordinates
+- **reverse_geocode** - Convert coordinates to human-readable address
 
-**Returns:**
+**PRO Tools:**
+- **batch_geocode** - Geocode multiple addresses in one request (max 10)
+- **poi_search** - Search for points of interest near a location
+- **geocode_autocomplete** - Get autocomplete suggestions for addresses
+- **address_validation** - Validate and standardize address format
+- **demographics** - Get demographic data for a location
 
-```json
-{
-  "results": [
-    {
-      "address": "Paris, France",
-      "success": true,
-      "lat": 48.8566,
-      "lon": 2.3522,
-      "display_name": "Paris, Île-de-France, France",
-      "confidence": 0.95
-    },
-    {
-      "address": "London, UK",
-      "success": true,
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "display_name": "London, Greater London, England, United Kingdom",
-      "confidence": 0.92
-    }
-  ],
-  "summary": {
-    "total": 2,
-    "successful": 2,
-    "failed": 0
-  }
-}
-```
-
-**Response Fields:**
-
-- `results` (array): Array of geocoding results for each address
-  - `address` (string): Original input address
-  - `success` (boolean): Whether geocoding was successful
-  - `lat`, `lon` (float): Coordinates (if successful)
-  - `display_name` (string): Formatted address (if successful)
-  - `confidence` (float): Confidence score (if successful)
-  - `error` (string): Error message (if failed)
-- `summary` (object): Summary statistics
-  - `total` (int): Total number of addresses
-  - `successful` (int): Successfully geocoded
-  - `failed` (int): Failed geocoding attempts
-
-**Example Usage:**
-
-```json
-{
-  "addresses": [
-    "Paris, France",
-    "London, UK",
-    "Berlin, Germany"
-  ]
-}
-```
+See **[[Geocoding-Tools]]** for full documentation.
 
 ---
 
-## Elevation Tools
+### Elevation (2 tools)
 
-### get_elevation
+Query elevation data for points and paths.
 
-Get the elevation (altitude) for a specific geographic point.
+**FREE Tools:**
+- **get_elevation** - Get elevation (altitude) for a specific point
+- **get_elevation_profile** - Get elevation data along a path with statistics
 
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `lat` | float | Yes | - | Latitude in decimal degrees (-90 to 90) |
-| `lon` | float | Yes | - | Longitude in decimal degrees (-180 to 180) |
-
-**Returns:**
-
-```json
-{
-  "elevation_m": 347.5,
-  "location": {
-    "lat": 46.5197,
-    "lon": 6.6323
-  }
-}
-```
-
-**Response Fields:**
-
-- `elevation_m` (float): Elevation in meters above sea level
-- `location` (object): Confirmed coordinates
-  - `lat` (float): Latitude
-  - `lon` (float): Longitude
-
-**Example Usage:**
-
-```json
-{
-  "lat": 46.5197,
-  "lon": 6.6323
-}
-```
-
-**Notes:**
-
-- Uses Open-Elevation API or similar elevation service
-- Returns elevation in meters (can be negative for below sea level)
-- Accuracy depends on the underlying DEM (Digital Elevation Model)
+See **[[Elevation-Tools]]** for full documentation.
 
 ---
 
-### get_elevation_profile
+### Routing (3 tools)
 
-Get elevation data along a path defined by multiple coordinate points.
+Calculate routes, optimize multi-stop journeys, and analyze travel time zones.
 
-**Parameters:**
+**FREE Tools:**
+- **route** - Calculate route between two points with turn-by-turn directions
+- **isochrone** - Generate polygon showing area reachable within time limit
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `coordinates` | array | Yes | - | Array of [lon, lat] coordinate pairs (2-100 points) |
+**PRO Tools:**
+- **multi_stop_route** - Optimize route with multiple waypoints
 
-**Coordinate Format:**
-
-Each coordinate should be an array: `[longitude, latitude]`
-
-**Returns:**
-
-```json
-{
-  "profile": [
-    {
-      "distance_m": 0,
-      "elevation_m": 100.5,
-      "lat": 46.5197,
-      "lon": 6.6323
-    },
-    {
-      "distance_m": 1523.7,
-      "elevation_m": 250.3,
-      "lat": 46.5300,
-      "lon": 6.6450
-    }
-  ],
-  "stats": {
-    "min_elevation_m": 100.5,
-    "max_elevation_m": 350.8,
-    "elevation_gain_m": 250.3,
-    "elevation_loss_m": 0,
-    "average_elevation_m": 225.6,
-    "total_distance_m": 5430.2
-  }
-}
-```
-
-**Response Fields:**
-
-- `profile` (array): Elevation data for each point
-  - `distance_m` (float): Cumulative distance from start in meters
-  - `elevation_m` (float): Elevation at this point
-  - `lat`, `lon` (float): Coordinates of the point
-- `stats` (object): Summary statistics
-  - `min_elevation_m` (float): Lowest elevation along the path
-  - `max_elevation_m` (float): Highest elevation along the path
-  - `elevation_gain_m` (float): Total cumulative elevation gain
-  - `elevation_loss_m` (float): Total cumulative elevation loss
-  - `average_elevation_m` (float): Mean elevation
-  - `total_distance_m` (float): Total path distance
-
-**Example Usage:**
-
-```json
-{
-  "coordinates": [
-    [6.6323, 46.5197],
-    [6.6450, 46.5300],
-    [6.6580, 46.5400]
-  ]
-}
-```
-
-**Notes:**
-
-- Minimum 2 points, maximum 100 points
-- Coordinates must be in [longitude, latitude] order (GeoJSON format)
-- Useful for hiking trails, cycling routes, or any path analysis
+See **[[Routing-Tools]]** for full documentation.
 
 ---
 
-## Geometry Tools
+### Geometry (11 tools)
 
-### distance
+Perform geometric operations and calculations on spatial features.
 
-Calculate the distance between two geographic points using different calculation methods.
+**FREE Tools:**
+- **distance** - Calculate distance between two points (haversine or geodesic)
+- **buffer** - Create buffer zone around a geometry
+- **spatial_query** - Perform spatial operations (intersection, union, difference, contains, etc.)
+- **transform_crs** - Transform coordinates between different CRS
+- **centroid** - Calculate center point of a geometry
+- **simplify** - Simplify geometry by reducing coordinate points
+- **convex_hull** - Generate convex hull (smallest convex polygon) around geometry
+- **envelope** - Create bounding box (envelope) around geometry
+- **validate_geometry** - Check if geometry is valid and repair if needed
+- **area** - Calculate area of polygon features
+- **length** - Calculate length of line features
 
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `lat1` | float | Yes | - | Latitude of first point (-90 to 90) |
-| `lon1` | float | Yes | - | Longitude of first point (-180 to 180) |
-| `lat2` | float | Yes | - | Latitude of second point (-90 to 90) |
-| `lon2` | float | Yes | - | Longitude of second point (-180 to 180) |
-| `method` | string | No | `"haversine"` | Calculation method: `"haversine"` or `"geodesic"` |
-
-**Methods:**
-
-- `haversine`: Fast approximation assuming spherical Earth (good for most purposes)
-- `geodesic`: More accurate calculation accounting for Earth's ellipsoid shape
-
-**Returns:**
-
-```json
-{
-  "distance": {
-    "meters": 5837.41,
-    "kilometers": 5.84,
-    "miles": 3.63,
-    "feet": 19152.26
-  },
-  "method": "haversine"
-}
-```
-
-**Response Fields:**
-
-- `distance` (object): Distance in multiple units
-  - `meters` (float): Distance in meters
-  - `kilometers` (float): Distance in kilometers
-  - `miles` (float): Distance in miles
-  - `feet` (float): Distance in feet
-- `method` (string): Calculation method used
-
-**Example Usage:**
-
-```json
-{
-  "lat1": 48.8566,
-  "lon1": 2.3522,
-  "lat2": 51.5074,
-  "lon2": -0.1278,
-  "method": "geodesic"
-}
-```
+See **[[Geometry-Tools]]** for full documentation.
 
 ---
 
-### buffer
+### CRS (Coordinate Reference Systems) (2 tools)
 
-Create a buffer zone (polygon) around a geometry at a specified distance.
+Work with coordinate reference systems and projections.
 
-**Parameters:**
+**FREE Tools:**
+- **utm_zone** - Determine appropriate UTM zone for coordinates
+- **crs_info** - Get detailed information about a CRS (EPSG code)
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `geometry` | object | Yes | - | GeoJSON geometry (Point, LineString, Polygon, etc.) |
-| `distance_meters` | float | Yes | - | Buffer distance in meters |
-| `resolution` | int | No | `16` | Number of segments per quadrant (higher = smoother) |
-
-**Supported Geometry Types:**
-
-- Point
-- LineString
-- Polygon
-- MultiPoint
-- MultiLineString
-- MultiPolygon
-
-**Returns:**
-
-```json
-{
-  "type": "Feature",
-  "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-      [
-        [2.3532, 48.8576],
-        [2.3530, 48.8572],
-        ...
-      ]
-    ]
-  },
-  "properties": {
-    "buffer_distance_m": 100,
-    "area_km2": 0.0314,
-    "perimeter_km": 0.628
-  }
-}
-```
-
-**Response Fields:**
-
-- `type` (string): Always "Feature"
-- `geometry` (object): GeoJSON Polygon geometry representing the buffer zone
-- `properties` (object): Buffer metadata
-  - `buffer_distance_m` (float): Applied buffer distance
-  - `area_km2` (float): Buffer area in square kilometers
-  - `perimeter_km` (float): Buffer perimeter in kilometers
-
-**Example Usage:**
-
-```json
-{
-  "geometry": {
-    "type": "Point",
-    "coordinates": [2.3522, 48.8566]
-  },
-  "distance_meters": 100,
-  "resolution": 16
-}
-```
-
-**Notes:**
-
-- Higher resolution values create smoother buffers but increase computation time
-- Useful for creating proximity zones, service areas, or safety buffers
+See **[[CRS-Tools]]** for full documentation.
 
 ---
 
-### spatial_query
+### Vector Analysis (5 tools)
 
-Perform spatial operations between two geometries (intersections, unions, differences, etc.).
+Perform advanced vector analysis operations on spatial datasets.
 
-**Parameters:**
+**FREE Tools:**
+- **spatial_join** - Join attributes from one layer to another based on spatial relationship
+- **clip** - Clip features by boundary polygon
+- **dissolve** - Merge features based on common attribute values
+- **overlay** - Perform overlay analysis between two layers
+- **merge** - Merge multiple feature layers into single layer
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `geometry1` | object | Yes | - | First GeoJSON geometry |
-| `geometry2` | object | Yes | - | Second GeoJSON geometry |
-| `operation` | string | Yes | - | Spatial operation to perform |
-
-**Supported Operations:**
-
-| Operation | Type | Description | Return Type |
-|-----------|------|-------------|-------------|
-| `intersection` | Overlay | Returns the overlapping area | Geometry |
-| `union` | Overlay | Combines both geometries | Geometry |
-| `difference` | Overlay | Removes geometry2 from geometry1 | Geometry |
-| `contains` | Predicate | Tests if geometry1 contains geometry2 | Boolean |
-| `within` | Predicate | Tests if geometry1 is within geometry2 | Boolean |
-| `intersects` | Predicate | Tests if geometries intersect | Boolean |
-| `overlaps` | Predicate | Tests if geometries overlap | Boolean |
-
-**Returns (Overlay Operations):**
-
-```json
-{
-  "type": "Feature",
-  "geometry": {
-    "type": "Polygon",
-    "coordinates": [...]
-  },
-  "properties": {
-    "operation": "intersection",
-    "area_km2": 1.25
-  }
-}
-```
-
-**Returns (Predicate Operations):**
-
-```json
-{
-  "result": true,
-  "operation": "contains"
-}
-```
-
-**Example Usage (Overlay):**
-
-```json
-{
-  "geometry1": {
-    "type": "Polygon",
-    "coordinates": [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]]
-  },
-  "geometry2": {
-    "type": "Polygon",
-    "coordinates": [[[5, 5], [15, 5], [15, 15], [5, 15], [5, 5]]]
-  },
-  "operation": "intersection"
-}
-```
-
-**Example Usage (Predicate):**
-
-```json
-{
-  "geometry1": {
-    "type": "Polygon",
-    "coordinates": [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]]
-  },
-  "geometry2": {
-    "type": "Point",
-    "coordinates": [5, 5]
-  },
-  "operation": "contains"
-}
-```
+See **[[Vector-Analysis-Tools]]** for full documentation.
 
 ---
 
-### transform_crs
+### Raster Analysis (7 tools - ALL PRO)
 
-Transform geometry coordinates from one Coordinate Reference System (CRS) to another.
+Analyze and process raster data including satellite imagery and elevation models.
 
-**Parameters:**
+**PRO Tools:**
+- **read_raster** - Read raster data and metadata
+- **ndvi** - Calculate Normalized Difference Vegetation Index from satellite imagery
+- **hillshade** - Generate hillshade visualization from elevation data
+- **slope** - Calculate slope from elevation raster
+- **zonal_stats** - Calculate statistics for zones defined by vector features
+- **reproject_raster** - Reproject raster to different CRS
+- **raster_calc** - Perform raster calculator operations and band math
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `geometry` | object | Yes | - | GeoJSON geometry to transform |
-| `source_crs` | string | Yes | - | Source CRS in EPSG format (e.g., "EPSG:4326") |
-| `target_crs` | string | Yes | - | Target CRS in EPSG format (e.g., "EPSG:3857") |
-
-**Common CRS Codes:**
-
-| EPSG Code | Name | Description | Usage |
-|-----------|------|-------------|-------|
-| EPSG:4326 | WGS84 | Latitude/Longitude in degrees | GPS, web services, global data |
-| EPSG:3857 | Web Mercator | Projected coordinates in meters | Web maps (Google, OpenStreetMap) |
-| EPSG:2154 | Lambert 93 | French national grid | France official mapping |
-| EPSG:27700 | OSGB36 | British National Grid | UK official mapping |
-| EPSG:32633 | UTM Zone 33N | Universal Transverse Mercator | Central Europe |
-
-**Returns:**
-
-```json
-{
-  "type": "Feature",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [261848.78, 6250566.72]
-  },
-  "properties": {
-    "source_crs": "EPSG:4326",
-    "target_crs": "EPSG:3857"
-  }
-}
-```
-
-**Response Fields:**
-
-- `type` (string): Always "Feature"
-- `geometry` (object): Transformed GeoJSON geometry
-- `properties` (object): Transformation metadata
-  - `source_crs` (string): Original CRS
-  - `target_crs` (string): Target CRS
-
-**Example Usage:**
-
-```json
-{
-  "geometry": {
-    "type": "Point",
-    "coordinates": [2.3522, 48.8566]
-  },
-  "source_crs": "EPSG:4326",
-  "target_crs": "EPSG:3857"
-}
-```
-
-**Notes:**
-
-- Essential for working with different mapping systems
-- Use EPSG:4326 for GPS coordinates
-- Use EPSG:3857 for web mapping applications
-- Projected CRS (in meters) are better for distance/area calculations
+See **[[Raster-Tools]]** for full documentation.
 
 ---
 
-## Routing Tools
+### Visualization (3 tools - ALL PRO)
 
-### route
+Create maps and visualizations of geospatial data.
 
-Calculate a route between two points with turn-by-turn directions.
+**PRO Tools:**
+- **static_map** - Generate static map image with markers and geometries
+- **web_map** - Create interactive web map (HTML/Leaflet)
+- **choropleth_map** - Create choropleth thematic map colored by attribute values
 
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `start_lat` | float | Yes | - | Starting point latitude |
-| `start_lon` | float | Yes | - | Starting point longitude |
-| `end_lat` | float | Yes | - | Destination point latitude |
-| `end_lon` | float | Yes | - | Destination point longitude |
-| `profile` | string | No | `"driving"` | Routing profile: `"driving"`, `"walking"`, or `"cycling"` |
-
-**Routing Profiles:**
-
-- `driving`: Car routing with road restrictions
-- `walking`: Pedestrian routing including footpaths
-- `cycling`: Bicycle routing with bike-friendly paths
-
-**Returns:**
-
-```json
-{
-  "distance": {
-    "meters": 5423.7,
-    "kilometers": 5.42,
-    "miles": 3.37
-  },
-  "duration": {
-    "seconds": 780,
-    "minutes": 13,
-    "formatted": "13 minutes"
-  },
-  "geometry": {
-    "type": "LineString",
-    "coordinates": [
-      [2.3522, 48.8566],
-      [2.3530, 48.8570],
-      ...
-    ]
-  },
-  "steps": [
-    {
-      "distance_m": 234.5,
-      "duration_s": 45,
-      "instruction": "Head north on Rue de Rivoli",
-      "name": "Rue de Rivoli"
-    },
-    {
-      "distance_m": 567.8,
-      "duration_s": 89,
-      "instruction": "Turn right onto Avenue de l'Opéra",
-      "name": "Avenue de l'Opéra"
-    }
-  ],
-  "profile": "driving"
-}
-```
-
-**Response Fields:**
-
-- `distance` (object): Route distance in multiple units
-- `duration` (object): Estimated travel time
-- `geometry` (object): GeoJSON LineString of the route path
-- `steps` (array): Turn-by-turn navigation instructions
-  - `distance_m` (float): Distance of this step
-  - `duration_s` (float): Duration of this step
-  - `instruction` (string): Human-readable instruction
-  - `name` (string): Road/path name
-- `profile` (string): Routing profile used
-
-**Example Usage:**
-
-```json
-{
-  "start_lat": 48.8566,
-  "start_lon": 2.3522,
-  "end_lat": 48.8606,
-  "end_lon": 2.3376,
-  "profile": "walking"
-}
-```
-
-**Notes:**
-
-- Uses OpenRouteService or similar routing engine
-- Respects road network and one-way restrictions
-- Walking profile may include stairs and pedestrian-only paths
+See **[[Visualization-Tools]]** for full documentation.
 
 ---
 
-### isochrone
+### Spatial Statistics (4 tools - ALL PRO)
 
-Generate an isochrone polygon showing the area reachable from a point within a specified time limit.
+Perform spatial statistical analysis to identify patterns and clusters.
 
-**Parameters:**
+**PRO Tools:**
+- **moran_i** - Calculate Moran's I global spatial autocorrelation
+- **local_moran** - Calculate Local Moran's I (LISA) for hot/cold spot analysis
+- **getis_ord** - Calculate Getis-Ord Gi* statistic for hot spot analysis
+- **spatial_weights** - Generate spatial weights matrix for spatial statistics
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `lat` | float | Yes | - | Starting point latitude |
-| `lon` | float | Yes | - | Starting point longitude |
-| `time_minutes` | int | Yes | - | Time limit in minutes (1-120) |
-| `profile` | string | No | `"driving"` | Travel profile: `"driving"`, `"walking"`, or `"cycling"` |
-
-**Time Limits:**
-
-- Minimum: 1 minute
-- Maximum: 120 minutes (2 hours)
-
-**Returns:**
-
-```json
-{
-  "type": "Feature",
-  "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-      [
-        [2.3522, 48.8566],
-        [2.3650, 48.8580],
-        ...
-      ]
-    ]
-  },
-  "properties": {
-    "center": {
-      "lat": 48.8566,
-      "lon": 2.3522
-    },
-    "time_minutes": 15,
-    "profile": "driving",
-    "area_km2": 45.3
-  }
-}
-```
-
-**Response Fields:**
-
-- `type` (string): Always "Feature"
-- `geometry` (object): GeoJSON Polygon representing reachable area
-- `properties` (object): Isochrone metadata
-  - `center` (object): Starting point coordinates
-  - `time_minutes` (int): Time limit used
-  - `profile` (string): Travel profile used
-  - `area_km2` (float): Area of the isochrone in square kilometers
-
-**Example Usage:**
-
-```json
-{
-  "lat": 48.8566,
-  "lon": 2.3522,
-  "time_minutes": 15,
-  "profile": "driving"
-}
-```
-
-**Use Cases:**
-
-- Service area analysis (delivery zones)
-- Accessibility mapping (where can customers reach in X minutes?)
-- Emergency response planning (ambulance coverage areas)
-- Real estate analysis (commute time zones)
-
-**Notes:**
-
-- Results account for actual road network and speed limits
-- Walking profile considers pedestrian paths
-- Cycling profile uses bike-friendly routes
+See **[[Statistics-Tools]]** for full documentation.
 
 ---
 
-## File Tools
+### File Operations (2 tools)
 
-### read_file
+Read and write geospatial data in various formats.
 
-Read and parse geospatial data files in various formats.
+**FREE Tools:**
+- **read_file** - Read geospatial files (GeoJSON, Shapefile, GeoPackage, KML, GML)
+- **write_file** - Write geospatial data to file (GeoJSON, Shapefile, GeoPackage)
 
-**Parameters:**
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `file_path` | string | Yes | - | Path to the geospatial file |
-| `layer` | string | No | First layer | Specific layer name (for multi-layer formats) |
-| `limit` | int | No | All features | Maximum number of features to return |
-
-**Supported Formats:**
-
-| Format | Extension | Description |
-|--------|-----------|-------------|
-| GeoJSON | `.geojson`, `.json` | JSON-based geospatial format |
-| Shapefile | `.shp` | ESRI Shapefile (requires .shx, .dbf) |
-| GeoPackage | `.gpkg` | SQLite-based geospatial format |
-| KML | `.kml` | Keyhole Markup Language (Google Earth) |
-| GML | `.gml` | Geography Markup Language |
-
-**Returns:**
-
-```json
-{
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [2.3522, 48.8566]
-      },
-      "properties": {
-        "name": "Paris",
-        "population": 2161000,
-        "country": "France"
-      }
-    }
-  ],
-  "metadata": {
-    "file_path": "/path/to/cities.geojson",
-    "layer": "cities",
-    "feature_count": 150,
-    "returned_count": 150,
-    "crs": "EPSG:4326",
-    "bounds": {
-      "minx": -180,
-      "miny": -90,
-      "maxx": 180,
-      "maxy": 90
-    }
-  }
-}
-```
-
-**Response Fields:**
-
-- `type` (string): Always "FeatureCollection"
-- `features` (array): Array of GeoJSON Feature objects
-- `metadata` (object): File information
-  - `file_path` (string): Path to the file
-  - `layer` (string): Layer name (if applicable)
-  - `feature_count` (int): Total features in file
-  - `returned_count` (int): Number of features returned
-  - `crs` (string): Coordinate Reference System
-  - `bounds` (object): Spatial extent
-
-**Example Usage:**
-
-```json
-{
-  "file_path": "/data/world_cities.gpkg",
-  "layer": "cities",
-  "limit": 100
-}
-```
-
-**Notes:**
-
-- Shapefiles require accompanying .shx and .dbf files in the same directory
-- GeoPackage files may contain multiple layers
-- CRS is automatically detected and preserved
-- Large files can be limited using the `limit` parameter
+See **[[File-Tools]]** for full documentation.
 
 ---
 
-### write_file
+### Favorites & Routes (6 tools - ALL PRO)
 
-Write geospatial features to a file in various formats.
+Save and manage favorite locations and routes for quick access.
 
-**Parameters:**
+**PRO Tools:**
+- **list_favorites** - List all saved favorite locations
+- **add_favorite** - Add a location to favorites with name and optional notes
+- **remove_favorite** - Remove a location from favorites
+- **list_saved_routes** - List all saved routes
+- **save_route** - Save a route with name and metadata for later retrieval
+- **remove_saved_route** - Remove a saved route
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `features` | object | Yes | - | GeoJSON FeatureCollection to write |
-| `file_path` | string | Yes | - | Output file path |
-| `driver` | string | No | Auto-detect | Output format driver |
-| `crs` | string | No | EPSG:4326 | Coordinate Reference System |
-
-**Supported Drivers:**
-
-| Driver | Extension | Description |
-|--------|-----------|-------------|
-| `GeoJSON` | `.geojson`, `.json` | JSON-based geospatial format |
-| `ESRI Shapefile` | `.shp` | ESRI Shapefile (creates .shx, .dbf, .prj) |
-| `GPKG` | `.gpkg` | GeoPackage (SQLite-based) |
-
-**Returns:**
-
-```json
-{
-  "success": true,
-  "file_path": "/output/data.geojson",
-  "driver": "GeoJSON",
-  "feature_count": 45,
-  "file_size_bytes": 15234,
-  "crs": "EPSG:4326"
-}
-```
-
-**Response Fields:**
-
-- `success` (boolean): Whether the write operation succeeded
-- `file_path` (string): Path to the created file
-- `driver` (string): Format driver used
-- `feature_count` (int): Number of features written
-- `file_size_bytes` (int): Size of the output file
-- `crs` (string): Coordinate Reference System used
-
-**Example Usage:**
-
-```json
-{
-  "features": {
-    "type": "FeatureCollection",
-    "features": [
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [2.3522, 48.8566]
-        },
-        "properties": {
-          "name": "Paris",
-          "country": "France"
-        }
-      }
-    ]
-  },
-  "file_path": "/output/cities.geojson",
-  "driver": "GeoJSON",
-  "crs": "EPSG:4326"
-}
-```
-
-**Notes:**
-
-- Driver is auto-detected from file extension if not specified
-- Shapefiles automatically create accompanying files (.shx, .dbf, .prj)
-- GeoPackage is recommended for complex data with multiple layers
-- Existing files will be overwritten
-- CRS defaults to EPSG:4326 (WGS84) if not specified
+See **[[PRO-Features]]** for full documentation.
 
 ---
 
-## Error Handling
+## Tool Counts Summary
 
-All tools return errors in a consistent format:
-
-```json
-{
-  "error": true,
-  "message": "Description of what went wrong",
-  "code": "ERROR_CODE",
-  "details": {
-    "additional": "context information"
-  }
-}
-```
-
-**Common Error Codes:**
-
-- `INVALID_PARAMETER`: Invalid or missing required parameter
-- `INVALID_COORDINATES`: Coordinates out of valid range
-- `SERVICE_UNAVAILABLE`: External service (geocoding, routing) unavailable
-- `FILE_NOT_FOUND`: Specified file does not exist
-- `INVALID_FORMAT`: Unsupported file format or invalid GeoJSON
-- `GEOMETRY_ERROR`: Invalid geometry or spatial operation
-- `CRS_ERROR`: Invalid or unsupported CRS
+| Category | FREE Tools | PRO Tools | Total |
+|----------|------------|-----------|-------|
+| Geocoding | 2 | 5 | 7 |
+| Elevation | 2 | 0 | 2 |
+| Routing | 2 | 1 | 3 |
+| Geometry | 11 | 0 | 11 |
+| CRS | 2 | 0 | 2 |
+| Vector Analysis | 5 | 0 | 5 |
+| Raster Analysis | 0 | 7 | 7 |
+| Visualization | 0 | 3 | 3 |
+| Spatial Statistics | 0 | 4 | 4 |
+| File Operations | 2 | 0 | 2 |
+| Favorites & Routes | 0 | 6 | 6 |
+| **TOTAL** | **26** | **27** | **53** |
 
 ---
 
-## Best Practices
+## See Also
 
-### Geocoding
+- **[[Getting-Started]]** - Quick start guide for new users
+- **[[Geocoding-Tools]]** - Detailed geocoding tool documentation
+- **[[Elevation-Tools]]** - Detailed elevation tool documentation
+- **[[Routing-Tools]]** - Detailed routing tool documentation
+- **[[Geometry-Tools]]** - Detailed geometry tool documentation
+- **[[CRS-Tools]]** - Coordinate reference system tools
+- **[[Vector-Analysis-Tools]]** - Vector analysis operations
+- **[[Raster-Tools]]** - Raster analysis and processing
+- **[[Visualization-Tools]]** - Map creation and visualization
+- **[[Statistics-Tools]]** - Spatial statistics and analysis
+- **[[File-Tools]]** - File I/O operations
+- **[[PRO-Features]]** - PRO tier features and tools
+- **[[API-Reference]]** - Complete API reference
+- **[[Examples]]** - Usage examples and tutorials
 
-- Always check the `confidence` score for geocoding results
-- Use `batch_geocode` for multiple addresses to reduce API calls
-- Respect rate limits for geocoding providers
-
-### Elevation
-
-- Use `get_elevation_profile` for analyzing terrain along paths
-- Consider elevation data accuracy (typically ±10-30 meters)
-
-### Geometry Operations
-
-- Validate geometries before spatial operations
-- Use `geodesic` distance method for accurate long-distance calculations
-- Transform to projected CRS (e.g., EPSG:3857) for accurate area/distance calculations
-
-### Routing
-
-- Choose appropriate profile (driving/walking/cycling) for your use case
-- Check `duration` estimates are reasonable (they depend on traffic assumptions)
-- Isochrones are useful for accessibility analysis
-
-### File Operations
-
-- Use GeoPackage (.gpkg) for complex datasets with multiple layers
-- Use GeoJSON for web applications and simple data exchange
-- Use Shapefiles only when required for compatibility with older GIS software
-- Always specify CRS explicitly when writing files
-
----
-
-## Rate Limits and Quotas
-
-Some tools rely on external services that may have rate limits:
-
-- **Nominatim Geocoding**: 1 request per second
-- **OpenRouteService**: Varies by account type (free tier: limited requests/day)
-- **Open-Elevation**: No strict limits but avoid excessive requests
-
-For production use, consider:
-- Implementing caching for frequently used queries
-- Using batch operations when available
-- Respecting service rate limits
-- Self-hosting services for high-volume usage
-
----
-
-## Additional Resources
-
-- [GeoJSON Specification](https://geojson.org/)
-- [EPSG.io - CRS Reference](https://epsg.io/)
-- [Nominatim Documentation](https://nominatim.org/release-docs/latest/)
-- [OpenRouteService API](https://openrouteservice.org/dev/)
-- [GDAL/OGR Documentation](https://gdal.org/)
-
----
-
-*Last Updated: 2025-12-03*
+*Last Updated: 2025-12-04*
